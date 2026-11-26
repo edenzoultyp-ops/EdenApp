@@ -11,7 +11,8 @@ namespace EdenApp
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new SignUpPage());
+            var navage = new NavigationPage(new SignUpPage());
+            return new Window(navage);
         }
     }
 }

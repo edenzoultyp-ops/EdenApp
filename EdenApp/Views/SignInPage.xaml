@@ -73,6 +73,22 @@
             TextColor="White"
             Command="{Binding SignInCommand}"/>
 
+        <!--כפתור מעבר ל-SignInPage-->
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <Label
+                VerticalOptions="Center"
+                Text = "Don't have an account?">
+
+            </Label>
+            <Button
+                Text = "sign Up"
+                BackgroundColor = "Transparent"
+                Command="{Binding GoToSignUpCommand}">
+            </Button>
+        </HorizontalStackLayout>
+
         <!-- שגיאה-->
         <Label          
             FontSize="45"

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:views="clr-namespace:TaskCollection1.Views"
-             x:DataType="views:SignUpPage"
+             xmlns:views="clr-namespace:EdenApp.ViewModels"
+             x:DataType="views:SignInViewModel"
              x:Class="EdenApp.Views.SignUpPage"
              Title="SignUpPage">
     <ContentPage.Background>
@@ -96,7 +96,10 @@
                         VerticalOptions="Center"
                         FontFamily="MaterialSymbolsFont"
                         Text="&#xe8f5;"
-                        Clicked="Button_Clicked"/> <!--TogglePassordButton-->
+                        Command="{Binding TogglePassordButton}">
+                        
+                    </Button>
+
                 </Grid>
             </Border>
             <!--שדה מספר נייד-->
@@ -120,6 +123,23 @@
                 HeightRequest="70"
                 TextColor="White"
                 Text="Sign Up"/>
+
+            <!--כפתור מעבר ל-SognUpPage-->
+            <HorizontalStackLayout
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center">
+                <Label
+                     VerticalOptions="Center"
+                     Text = "Already have an account?">
+                </Label>
+                <Button
+                    Text = "sign In"
+                    BackgroundColor = "Transparent"
+                    Command="{Binding GoToSignInCommand}">
+                </Button>
+            </HorizontalStackLayout>
+
+            
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

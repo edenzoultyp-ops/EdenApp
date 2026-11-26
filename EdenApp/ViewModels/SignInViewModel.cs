@@ -7,11 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.Input;
+using EdenApp.Views;
 
 namespace EdenApp.ViewModels
 {
-    public class SignInViewModel : ViewModelBase //ObservableObject
+    public partial class SignInViewModel : ObservableObject
     {
+        INavigation _navigation;
+
         private string? _togglePasswordButtonText;
         private string? _userName;
         private string? _password;
@@ -114,10 +118,13 @@ namespace EdenApp.ViewModels
         // Commands
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignInCommand { get; }
+        public ICommand? GoToSignUpCommand { get; }
 
 
-        public SignInViewModel()
+        public SignInViewModel(INavigation navigation)
         {
+            GoToSignUpCommand = new Command(async () => await _navigation!.PushAsync(new SignUpPage()));
+
             //ShowPasswordCommand = new Command(OnTugglePasswordButtonClicked);
 
             //Using a lambda expression to define the command action
@@ -136,6 +143,7 @@ namespace EdenApp.ViewModels
 
             EntryAsPassword = true;
             _dBMokup = new DBMokup();
+            _navigation = navigation;
 
             if (_isDebugMode)
             {
@@ -144,6 +152,11 @@ namespace EdenApp.ViewModels
             }
         }
 
+        //[RelayCommand]
+        //private async void GoToSignUp()
+        //{
+        //    await _navigation.PushAsync(new SignUpPage());
+        //}
         void OnSignInButtonClicked()
         {
             if (_dBMokup!.IsExist(UserName, UserPassword))
