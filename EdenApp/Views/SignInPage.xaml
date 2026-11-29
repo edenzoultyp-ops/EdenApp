@@ -16,86 +16,89 @@
         </LinearGradientBrush>
         
     </ContentPage.Background>
-    <VerticalStackLayout
-        Padding="30"
-        Spacing="25"
-        VerticalOptions="Center">
-        <Border
-            Padding="10"
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
-            <Entry  
-                Text="{Binding UserName}"
-                Keyboard="Email"
-                FontSize="18"
-                Placeholder="Email"
-                TextColor="Wheat"
-                ReturnType="Go"/>
-        </Border>
-        <Border
-            Padding="10"
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
-            <Grid
-                Padding="10"
-                ColumnDefinitions="*,Auto"
-                VerticalOptions="Center">
-                <Entry   
-                    Text="{Binding UserPassword}"
-                    BackgroundColor="Transparent"
-                    FontSize="18"
-                    IsPassword="{Binding EntryAsPassword}"
-                    Placeholder="סיסמה"
-                    TextColor="Wheat"
-                    VerticalOptions="Center"/>
-                <Button                             
-                    Margin="5,0,0,0"
-                    Padding="0"
-                    BackgroundColor="Transparent"
-                    FontSize="24"
-                    HorizontalOptions="End"
-                    Text="{Binding TogglePasswordButtonText}"
-                    FontFamily="MaterialIcons"
-                    TextColor="White"
-                    VerticalOptions="Center"
-                    Command="{Binding ShowPasswordCommand}"/>
-            </Grid>
-        </Border>
-
-        <!-- כפתור כניסה-->
-        <Button
-            CornerRadius="8"
-            FontSize="18"
-            HeightRequest="50"           
-            Text="חיבור"
-            TextColor="White"
-            Command="{Binding SignInCommand}"/>
-
-        <!--כפתור מעבר ל-SignInPage-->
-        <HorizontalStackLayout
-            HorizontalOptions="Center"
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="25"
             VerticalOptions="Center">
-            <Label
-                VerticalOptions="Center"
-                Text = "Don't have an account?">
+            
+            <Border
+                Padding="10"
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1">
+                <Entry  
+                    Text="{Binding UserName}"
+                    Keyboard="Email"
+                    FontSize="18"
+                    Placeholder="Email"
+                    TextColor="Wheat"
+                    ReturnType="Go"/>
+            </Border>
+            <Border
+                Padding="10"
+                Stroke="#ccc"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1">
+                <Grid
+                    Padding="10"
+                    ColumnDefinitions="*,Auto"
+                    VerticalOptions="Center">
+                    <Entry   
+                        Text="{Binding UserPassword}"
+                        BackgroundColor="Transparent"
+                        FontSize="18"
+                        IsPassword="{Binding EntryAsPassword}"
+                        Placeholder="סיסמה"
+                        TextColor="Wheat"
+                        VerticalOptions="Center"/>
+                    <Button                             
+                        Margin="5,0,0,0"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        FontSize="24"
+                        HorizontalOptions="End"
+                        Text="{Binding TogglePasswordButtonText}"
+                        FontFamily="MaterialIcons"
+                        TextColor="White"
+                        VerticalOptions="Center"
+                        Command="{Binding ShowPasswordCommand}"/>
+                </Grid>
+            </Border>
 
-            </Label>
+            <!-- כפתור כניסה-->
             <Button
-                Text = "sign Up"
-                BackgroundColor = "Transparent"
-                Command="{Binding GoToSignUpCommand}">
-            </Button>
-        </HorizontalStackLayout>
+                CornerRadius="8"
+                FontSize="18"
+                HeightRequest="50"           
+                Text="חיבור"
+                TextColor="White"
+                Command="{Binding SignInCommand}"/>
 
-        <!-- שגיאה-->
-        <Label          
-            FontSize="45"
-            HorizontalTextAlignment="Center"
-            IsVisible="{Binding IsMessageLableVisible}"
-            Text="{Binding MessageText}"
-            TextColor="{Binding MessageColor}"/>
+            <!--כפתור מעבר ל-SignInPage-->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <Label
+                    VerticalOptions="Center"
+                    Text = "Don't have an account?">
 
-    </VerticalStackLayout>
+                </Label>
+                <Button
+                    Text = "sign Up"
+                    BackgroundColor = "Transparent"
+                    Command="{Binding GoToSignUpCommand}">
+                </Button>
+            </HorizontalStackLayout>
+
+            <!-- שגיאה-->
+            <Label          
+                FontSize="45"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding IsMessageLableVisible}"
+                Text="{Binding MessageText}"
+                TextColor="{Binding MessageColor}"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
 </ContentPage>

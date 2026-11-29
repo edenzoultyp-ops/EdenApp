@@ -124,7 +124,7 @@
                 TextColor="White"
                 Text="Sign Up"/>
 
-            <!--כפתור מעבר ל-SognUpPage-->
+            <!--כפתור מעבר ל-SignInPage-->
             <HorizontalStackLayout
                  HorizontalOptions="Center"
                  VerticalOptions="Center">

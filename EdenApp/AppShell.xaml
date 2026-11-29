@@ -6,9 +6,30 @@
     xmlns:local="clr-namespace:EdenApp"
     Title="EdenApp">
 
-    <ShellContent
+
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+    </FlyoutItem>
+    <FlyoutItem Title="First Page" Icon="clear_day.png">
+        <ShellContent
+            Title = "First Page"
+            ContentTemplate="{DataTemplate local:FirstPage}"
+            Route="FirstPage" />
+
+    </FlyoutItem>
+    <FlyoutItem Title="Second Page" Icon="garden.png">
+        <ShellContent
+            Title = "Second Page"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage" />
+    </FlyoutItem>
+    <!--<ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage" />-->
 
 </Shell>
