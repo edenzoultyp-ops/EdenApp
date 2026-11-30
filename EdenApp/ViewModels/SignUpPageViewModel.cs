@@ -20,6 +20,7 @@ namespace EdenApp.ViewModels
         private string? _password;
         private string? _mobile;
 
+
         [ObservableProperty]
         private bool _entryAsPassword;
 
@@ -29,14 +30,16 @@ namespace EdenApp.ViewModels
         [ObservableProperty]
         private string? _errorMessage;
 
-        public ICommand? ShowPasswordCommand { get; }
-        public ICommand? GoToSignInCommand {  get; }
+        // Commands
+        public ICommand ShowPasswordCommand { get; }
+        //public ICommand? GoToSignInCommand {  get; }
 
-        public SignUpPageViewModel(INavigation Navigation)
+        public SignUpPageViewModel(INavigation navigation)
         {
-            GoToSignInCommand = new Command(async () => await _navigation!.PushAsync(new SignInPage()));
+            //GoToSignInCommand = new Command(async () => await _navigation!.PushAsync(new SignInPage()));
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.OPEN_EYE_ICON;
+
             ShowPasswordCommand = new Command(() =>
             {
                 if (EntryAsPassword)
@@ -45,8 +48,11 @@ namespace EdenApp.ViewModels
                     PasswordIconCode = FontHelper.OPEN_EYE_ICON;
                 EntryAsPassword = !EntryAsPassword;
             });
+
+            _navigation = navigation;
+
         }
-        [RelayCommand]
+        //[RelayCommand]
         private void SignUp()
         {
             try
@@ -65,11 +71,11 @@ namespace EdenApp.ViewModels
             }
         }
 
-        //[RelayCommand]
-        //private async void GoToSignIn()
-        //{
-        //    await _navigation.PushAsync(new SignInPage());
-        //}
+        [RelayCommand]
+        private async void GoToSignIn()
+        {
+            await _navigation.PushAsync(new SignInPage());
+        }
 
         private bool Validate()
         {

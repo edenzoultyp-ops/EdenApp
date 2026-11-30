@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:EdenApp.ViewModels"
-             x:DataType="views:SignInViewModel"
+             x:DataType="views:SignUpPageViewModel"
              x:Class="EdenApp.Views.SignUpPage"
              Title="SignUpPage">
     <ContentPage.Background>
@@ -11,7 +11,8 @@
             <GradientStop Offset =" 1.0 " Color ="#FFF94C"/>
         </LinearGradientBrush>
     </ContentPage.Background>
-    <Grid
+    <ScrollView>    
+        <Grid
         RowDefinitions ="*,4*,*"
         ColumnDefinitions ="*,8*,*">
         <HorizontalStackLayout
@@ -122,7 +123,8 @@
                 FontSize="20"
                 HeightRequest="70"
                 TextColor="White"
-                Text="Sign Up"/>
+                Text="Sign Up"
+                Command="{Binding SignUpCommand}"/>
 
             <!--כפתור מעבר ל-SignInPage-->
             <HorizontalStackLayout
@@ -142,4 +144,5 @@
             
         </VerticalStackLayout>
     </Grid>
+    </ScrollView>
 </ContentPage>

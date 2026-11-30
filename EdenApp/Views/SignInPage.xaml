@@ -75,7 +75,7 @@
                 TextColor="White"
                 Command="{Binding SignInCommand}"/>
 
-            <!--כפתור מעבר ל-SignInPage-->
+            <!--כפתור מעבר ל-SignUpPage-->
             <HorizontalStackLayout
                 HorizontalOptions="Center"
                 VerticalOptions="Center">

@@ -128,6 +128,7 @@ namespace EdenApp.ViewModels
             //ShowPasswordCommand = new Command(OnTugglePasswordButtonClicked);
 
             //Using a lambda expression to define the command action
+            EntryAsPassword = true;
             ShowPasswordCommand = new Command(() => 
             {
                 if (EntryAsPassword)
@@ -141,15 +142,15 @@ namespace EdenApp.ViewModels
 
             TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
 
-            EntryAsPassword = true;
             _dBMokup = new DBMokup();
-            _navigation = navigation;
 
             if (_isDebugMode)
             {
                 UserName = "admin@mail.com";
                 UserPassword = "admin";
             }
+            _navigation = navigation;
+
         }
 
         //[RelayCommand]

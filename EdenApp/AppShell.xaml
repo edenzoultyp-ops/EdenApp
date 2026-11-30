@@ -24,7 +24,8 @@
     <FlyoutItem Title="Second Page" Icon="garden.png">
         <ShellContent
             Title = "Second Page"
-            ContentTemplate="{DataTemplate local:SecondPage}"
+            ContentTemplate="{DataTemplate local:SecondPage1}"
+
             Route="SecondPage" />
     </FlyoutItem>
     <!--<ShellContent
