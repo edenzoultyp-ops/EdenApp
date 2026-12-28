@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using EdenApp.Helpers;
 using EdenApp.Models;
+using EdenApp.Services;
 using EdenApp.Views;
 using System;
 using System.Collections.Generic;
@@ -15,9 +16,12 @@ namespace EdenApp.ViewModels
 {
     public partial class SignUpPageViewModel : ObservableObject
     {
+        private AppUser _newUser;
+        private DBMokup _dbMokup;
+
         INavigation _navigation;
         [ObservableProperty]
-        private string? _firstName;
+        private string? _firstName;  // בשימוש של המשתנה להחליף את השתי תווים הראשונים לאות גדולה(FirstName)
 
         [ObservableProperty]
         private string? _lastName;
@@ -29,11 +33,7 @@ namespace EdenApp.ViewModels
         private string? _password;
 
         [ObservableProperty]
-        private string? _mobile;
-
-        [ObservableProperty]
-        private AppUser? _newUser;
-
+        private string? _mobile; 
 
         [ObservableProperty]
         private bool _entryAsPassword;
@@ -61,14 +61,19 @@ namespace EdenApp.ViewModels
                 EntryAsPassword = !EntryAsPassword;
             });
 
-            _navigation = navigation;///
+            _navigation = navigation;
+            _dbMokup = new DBMokup();
 
         }
 
         [RelayCommand]
         private void SignUp()
         {
-            AppUser _newUser = new AppUser(_firstName, _lastName, _email, _password, _mobile); //הכנסת משתנה לדאתא בייס
+            _newUser = new AppUser(FirstName, LastName, Email, Password, Mobile); //הכנסת משתנה לדאתא בייס
+            _dbMokup.AddUser(_newUser); //הוספת המשתמש לדאטאבייס
+            (App.Current as App)!.CurrentUser = _newUser; //שמירת המשתמש הנוכחי באפליקציה
+
+            Application.Current.Windows[0].Page = new AppShell();
         }
 
         [RelayCommand]

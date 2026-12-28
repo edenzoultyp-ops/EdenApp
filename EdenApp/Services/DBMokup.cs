@@ -20,5 +20,9 @@ namespace EdenApp.Services
         {
             return _users.Any(u => u.UserEmail == uEmail && u.UserPassword == uPass);
         }
+        public void AddUser(AppUser newUser)
+        {
+            _users.Add(newUser);
+        }
     }
 }

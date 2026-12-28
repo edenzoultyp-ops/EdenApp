@@ -1,9 +1,11 @@
-﻿using EdenApp.Views;
+﻿using EdenApp.Models;
+using EdenApp.Views;
 
 namespace EdenApp
 {
     public partial class App : Application
     {
+        public AppUser? CurrentUser { get; set; }
         public App()
         {
             InitializeComponent();

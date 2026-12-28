@@ -10,9 +10,10 @@
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="Purple"/>
+            <!--<GradientStop Offset="0.0" Color="Purple"/>
             <GradientStop Offset="0.5" Color="#3a7bd5"/>
-            <GradientStop Offset="1.0" Color="LightCyan"/>
+            <GradientStop Offset="1.0" Color="LightCyan"/>-->
+            <GradientStop Color="LightCyan"/>
         </LinearGradientBrush>
         
     </ContentPage.Background>
@@ -24,7 +25,7 @@
             
             <Border
                 Padding="10"
-                Stroke="#ccc"
+                Stroke="Navy"
                 StrokeShape="RoundRectangle 8"
                 StrokeThickness="1">
                 <Entry  
@@ -32,12 +33,12 @@
                     Keyboard="Email"
                     FontSize="18"
                     Placeholder="Email"
-                    TextColor="Wheat"
+                    TextColor="Navy"
                     ReturnType="Go"/>
             </Border>
             <Border
                 Padding="10"
-                Stroke="#ccc"
+                Stroke="Navy"
                 StrokeShape="RoundRectangle 8"
                 StrokeThickness="1">
                 <Grid
@@ -50,7 +51,7 @@
                         FontSize="18"
                         IsPassword="{Binding EntryAsPassword}"
                         Placeholder="סיסמה"
-                        TextColor="Wheat"
+                        TextColor="Navy"
                         VerticalOptions="Center"/>
                     <Button                             
                         Margin="5,0,0,0"

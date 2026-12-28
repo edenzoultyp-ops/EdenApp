@@ -11,6 +11,7 @@
     ContentTemplate="{DataTemplate local:MainPage}"
     Route="MainPage" />
 
+    <!-- AppShell Menu Items -->
     <Shell.TitleView>
         <HorizontalStackLayout>
             <Button
